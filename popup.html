@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TabShare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="3" width="9" height="6" rx="1.5" fill="currentColor" opacity="0.9"/>
+          <rect x="13" y="3" width="9" height="6" rx="1.5" fill="currentColor" opacity="0.6"/>
+          <rect x="2" y="11" width="9" height="6" rx="1.5" fill="currentColor" opacity="0.6"/>
+          <rect x="13" y="11" width="9" height="6" rx="1.5" fill="currentColor" opacity="0.9"/>
+          <path d="M8 19 L12 19 M12 19 L16 19 M12 19 L12 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>TabShare</span>
+      </div>
+      <div class="tab-switcher">
+        <button class="tab-btn active" data-tab="share">Share</button>
+        <button class="tab-btn" data-tab="import">Import</button>
+        <button class="tab-btn" data-tab="saved">Saved</button>
+      </div>
+    </header>
+
+    <!-- SHARE TAB -->
+    <section class="panel active" id="panel-share">
+      <div class="section-label">YOUR TAB GROUPS</div>
+      <div class="groups-list" id="groups-list">
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <span>Reading your tabs…</span>
+        </div>
+      </div>
+      <div class="share-actions" id="share-actions" style="display:none">
+        <button class="btn-primary" id="btn-share-selected">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Share Selected
+        </button>
+      </div>
+
+      <!-- Share result modal -->
+      <div class="share-result" id="share-result" style="display:none">
+        <div class="result-header">
+          <span class="result-title">Cluster Ready!</span>
+          <button class="close-btn" id="close-result">✕</button>
+        </div>
+        <div class="result-tabs-preview" id="result-preview"></div>
+        <div class="share-methods">
+          <div class="method-label">SHARE VIA</div>
+          <div class="method-row">
+            <button class="method-btn" id="btn-copy-code">
+              <span class="method-icon">📋</span>
+              <span>Copy Code</span>
+            </button>
+            <button class="method-btn" id="btn-copy-link">
+              <span class="method-icon">🔗</span>
+              <span>Copy Link</span>
+            </button>
+            <button class="method-btn" id="btn-copy-json">
+              <span class="method-icon">📄</span>
+              <span>Copy JSON</span>
+            </button>
+          </div>
+          <div class="code-display" id="code-display"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPORT TAB -->
+    <section class="panel" id="panel-import">
+      <div class="section-label">IMPORT A CLUSTER</div>
+      <div class="import-area">
+        <textarea
+          id="import-input"
+          placeholder="Paste a share code, link, or JSON here…"
+          rows="5"
+        ></textarea>
+        <button class="btn-primary full-width" id="btn-import">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Import Tabs
+        </button>
+      </div>
+      <div class="import-preview" id="import-preview" style="display:none"></div>
+      <div class="import-status" id="import-status"></div>
+    </section>
+
+    <!-- SAVED TAB -->
+    <section class="panel" id="panel-saved">
+      <div class="section-label">SAVED CLUSTERS</div>
+      <div id="saved-list" class="saved-list">
+        <div class="empty-state">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <p>No saved clusters yet.<br/>Share a group to save it.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
